@@ -1,0 +1,41 @@
+name: DHHS Clinical Prediction CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  php-and-python-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup PHP 8.3
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: pdo_pgsql, curl, zip, mbstring, json
+
+      - name: PHP Static Syntax Lint
+        run: find src bootstrap public bin tests -name "*.php" -print0 | xargs -0 -n1 php -l
+
+      - name: Run Pure PHP Unit & Service Suite
+        run: php tests/run_tests.php
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install Python ML Dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Python ML & IPC Bridge Tests
+        run: pytest -v tests/
+
+      - name: Validate Docker Compose Configuration
+        run: docker compose config -q

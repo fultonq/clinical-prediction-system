@@ -1,0 +1,91 @@
+:root {
+    --dhhs-navy: #0f2942;
+    --dhhs-teal: #0d9488;
+    --dhhs-bg: #f4f6f9;
+    --dhhs-border: #dce3ec;
+}
+
+body {
+    background-color: var(--dhhs-bg);
+    color: #1e293b;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.navbar-dhhs {
+    background: linear-gradient(135deg, #0b1f33 0%, var(--dhhs-navy) 100%);
+    border-bottom: 3px solid var(--dhhs-teal);
+}
+
+.kpi-card {
+    background: #ffffff;
+    border: 1px solid var(--dhhs-border);
+    border-radius: 0.65rem;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(15, 41, 66, 0.08);
+}
+
+.kpi-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #64748b;
+}
+
+.kpi-value {
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: var(--dhhs-navy);
+}
+
+.panel-card {
+    background: #ffffff;
+    border: 1px solid var(--dhhs-border);
+    border-radius: 0.65rem;
+}
+
+.nav-pills .nav-link {
+    color: #334155;
+    font-weight: 600;
+    border-radius: 0.5rem;
+}
+
+.nav-pills .nav-link.active {
+    background-color: var(--dhhs-navy);
+    color: #ffffff;
+}
+
+.risk-badge-CRITICAL { background-color: #dc2626; color: #fff; }
+.risk-badge-HIGH     { background-color: #d97706; color: #fff; }
+.risk-badge-MODERATE { background-color: #0284c7; color: #fff; }
+.risk-badge-LOW      { background-color: #059669; color: #fff; }
+
+.plotly-container {
+    width: 100%;
+    min-height: 360px;
+}
+
+.batch-dropzone {
+    border: 2px dashed #94a3b8;
+    border-radius: 0.65rem;
+    background-color: #f8fafc;
+    padding: 1.35rem 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.batch-dropzone:hover,
+.batch-dropzone.dragover {
+    border-color: var(--dhhs-teal);
+    background-color: #f0fdfa;
+}
+
+.batch-results-scroll {
+    max-height: 340px;
+    overflow-y: auto;
+}

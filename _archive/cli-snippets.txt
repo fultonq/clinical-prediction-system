@@ -1,0 +1,71 @@
+--- Verify Phase I
+cp .env.example .env
+php bin/console.php config:check
+php bin/console.php db:ping
+php -S 127.0.0.1:8080 -t public public/index.php
+# Test health check: curl -i http://127.0.0.1:8080/api/health
+
+
+---Verify Phase II
+chmod +x ml/cli_bridge.py bin/console.php
+php bin/console.php ml:health
+
+---Verifying Phase III Locally
+php bin/console.php db:migrate
+php bin/console.php predict:e2e
+
+
+---Verifying Phases IV & V End-to-End
+chmod +x ml/run_pipeline.sh ml/generate_data.py ml/machine_learning.py
+
+# 1. Generate 29,000 synthetic clinical records in data/
+php bin/console.php ml:generate 29000
+
+# 2. Train PCA + TruncatedSVD + XGBoost/LightGBM/CatBoost ensemble & write model_evaluation.json
+php bin/console.php ml:train
+
+# 3. Verify health & serialized .joblib artifact discovery
+php bin/console.php ml:health
+
+# 4. Run full end-to-end 3NF encounter insert -> Python ensemble scoring -> PostgreSQL audit write
+php bin/console.php predict:e2e
+
+--- Launching & Testing Phases VI & VII
+php -S 127.0.0.1:8080 -t public
+
+--- Verification Sequence
+# 1. Execute Pure PHP Unit & Integration Tests
+php tests/run_tests.php
+
+# 2. Execute Python ML & CLI IPC Protocol Tests
+.venv/bin/pytest -v tests/test_ml_pipeline.py
+
+# 3. Launch Production Container Stack & Initialize Pipeline
+docker compose up -d --build
+docker compose exec php-fpm php bin/console.php db:migrate
+docker compose exec php-fpm php bin/console.php ml:generate 29000
+docker compose exec php-fpm php bin/console.php ml:train
+docker compose exec php-fpm php bin/console.php predict:e2e
+
+# 4. Verify Health & Prometheus Telemetry Endpoints
+curl -s http://127.0.0.1:8080/api/health
+curl -s http://127.0.0.1:8080/api/metrics
+
+--- Full End-to-End Execution
+# 1. Generate 29,000 synthetic 3NF records, seed PostgreSQL, and train the ensemble
+php bin/console.php db:migrate
+php bin/console.php ml:generate 29000
+php bin/console.php db:seed
+php bin/console.php ml:train
+
+# 2. Run automated PHP and Python test suites
+php tests/run_tests.php
+.venv/bin/pytest -v tests/test_ml_pipeline.py
+
+--- Testing the Workflow in the Browser ------
+    Start the server (php -S 127.0.0.1:8080 -t public) and open [http://127.0.0.1:8080](http://127.0.0.1:8080).
+
+    Click Sample CSV or Sample JSON inside the Bulk Discharge Upload card to download a valid 4-patient discharge roster.
+
+    Drag and drop that file into the dropzone and click Score Batch (4) to execute POST /api/predictions/batch, render the Plotly cohort risk bar chart, and update the Executive KPI strip and PostgreSQL Audit Ledger automatically.
+    ---------------------- End ----------------------

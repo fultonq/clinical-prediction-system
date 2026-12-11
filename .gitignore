@@ -1,0 +1,17 @@
+.env
+.idea/
+.venv/
+vendor/
+__pycache__/
+.pytest_cache/
+storage/logs/*
+!storage/logs/.gitkeep
+data/*.joblib
+.pgdata/
+.dockerignore.bak
+storage/shots/
+data_scratch/
+data_backup*/
+ml/%SystemDrive%/
+.claude/
+*.log

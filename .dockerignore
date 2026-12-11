@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+.venv/
+.pgdata/
+.idea/
+.git/
+.github/
+.pytest_cache/
+__pycache__/
+_archive/
+labs/
+storage/logs/*
+storage/shots/
+data/*.joblib
