@@ -18,12 +18,11 @@ This page gets you from `git clone` to a running dashboard. Deeper reference mat
 The repository is public, so no account or token is needed to clone it.
 
 ```bash
-git clone https://github.com/<YOUR_GITHUB_USER>/clinical-prediction-system.git
+git clone https://github.com/fultonq/clinical-prediction-system.git
 cd clinical-prediction-system
 ```
 
-With the GitHub CLI instead: `gh repo clone <YOUR_GITHUB_USER>/clinical-prediction-system`.
-(Replace `<YOUR_GITHUB_USER>` with the account that published the repository.)
+With the GitHub CLI instead: `gh repo clone fultonq/clinical-prediction-system`.
 
 ## 2. What you need
 
